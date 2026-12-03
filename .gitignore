@@ -1,0 +1,14 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+
+# Secrets - never commit
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart
+.env
