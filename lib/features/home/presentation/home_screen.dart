@@ -2,17 +2,31 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../auth/data/auth_service.dart';
+import '../../profile/presentation/profile_view.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.user});
 
   final User user;
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _index = 0;
+  static const _titles = ['Home', 'Profile'];
+
+  @override
   Widget build(BuildContext context) {
+    final pages = <Widget>[
+      const Center(child: Text('Your feed will appear here.')),
+      ProfileView(user: widget.user),
+    ];
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('GPI Connect'),
+        title: Text(_titles[_index]),
         actions: [
           IconButton(
             tooltip: 'Log out',
@@ -21,8 +35,22 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Text('Welcome, ${user.displayName ?? user.email}'),
+      body: IndexedStack(index: _index, children: pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
       ),
     );
   }
