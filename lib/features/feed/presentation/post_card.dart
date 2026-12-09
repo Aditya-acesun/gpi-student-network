@@ -9,12 +9,14 @@ class PostCard extends StatelessWidget {
     required this.post,
     required this.currentUid,
     required this.onToggleLike,
+    required this.onComment,
     required this.onDelete,
   });
 
   final Post post;
   final String currentUid;
   final VoidCallback onToggleLike;
+  final VoidCallback onComment;
   final VoidCallback onDelete;
 
   @override
@@ -87,6 +89,13 @@ class PostCard extends StatelessWidget {
                   ),
                 ),
                 Text('${post.likeCount}'),
+                const SizedBox(width: 8),
+                IconButton(
+                  tooltip: 'Comments',
+                  onPressed: onComment,
+                  icon: const Icon(Icons.mode_comment_outlined),
+                ),
+                Text('${post.commentCount}'),
               ],
             ),
           ],

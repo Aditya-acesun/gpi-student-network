@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../data/feed_service.dart';
 import '../data/post.dart';
+import 'comments_screen.dart';
 import 'create_post_screen.dart';
 import 'post_card.dart';
 
@@ -111,6 +112,12 @@ class _FeedViewState extends State<FeedView> {
                     post: post,
                     currentUid: widget.user.uid,
                     onToggleLike: () => _toggleLike(post),
+                    onComment: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            CommentsScreen(post: post, user: widget.user),
+                      ),
+                    ),
                     onDelete: () => _confirmDelete(post),
                   );
                 },
