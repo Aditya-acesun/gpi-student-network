@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../auth/data/auth_service.dart';
+import '../../feed/presentation/feed_view.dart';
 import '../../profile/presentation/profile_view.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -20,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
-      const Center(child: Text('Your feed will appear here.')),
+      FeedView(user: widget.user),
       ProfileView(user: widget.user),
     ];
 

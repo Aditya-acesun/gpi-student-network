@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../data/profile_service.dart';
 import '../data/user_profile.dart';
 import 'edit_profile_screen.dart';
+import '../../feed/presentation/feed_view.dart';
 
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key, required this.user});
