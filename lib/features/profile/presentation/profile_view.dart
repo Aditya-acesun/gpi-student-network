@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../data/profile_service.dart';
 import '../data/user_profile.dart';
 import 'edit_profile_screen.dart';
-import '../../feed/presentation/feed_view.dart';
 
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key, required this.user});
@@ -39,16 +38,36 @@ class _ProfileViewState extends State<ProfileView> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
         }
-        return _ProfileBody(profile: snapshot.data ?? _fallback());
+        final profile = snapshot.data ?? _fallback();
+        return ProfileBody(
+          profile: profile,
+          action: FilledButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => EditProfileScreen(profile: profile),
+              ),
+            ),
+            icon: const Icon(Icons.edit_outlined),
+            label: const Text('Edit profile'),
+          ),
+        );
       },
     );
   }
 }
 
-class _ProfileBody extends StatelessWidget {
-  const _ProfileBody({required this.profile});
+/// Shared layout for your own profile and other students' profiles.
+class ProfileBody extends StatelessWidget {
+  const ProfileBody({
+    super.key,
+    required this.profile,
+    this.action,
+    this.showEmail = true,
+  });
 
   final UserProfile profile;
+  final Widget? action;
+  final bool showEmail;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +103,7 @@ class _ProfileBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  profile.name.isEmpty ? 'Your name' : profile.name,
+                  profile.name.isEmpty ? 'Student' : profile.name,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
@@ -99,29 +118,20 @@ class _ProfileBody extends StatelessWidget {
                       style: theme.textTheme.bodyLarge,
                     ),
                   ),
-                const SizedBox(height: 4),
-                Text(
-                  profile.email,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => EditProfileScreen(profile: profile),
-                    ),
+                if (showEmail) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    profile.email,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall,
                   ),
-                  icon: const Icon(Icons.edit_outlined),
-                  label: const Text('Edit profile'),
-                ),
+                ],
+                if (action != null) ...[const SizedBox(height: 16), action!],
                 const SizedBox(height: 16),
                 _Section(
                   title: 'About',
                   child: Text(
-                    profile.bio.isEmpty
-                        ? 'Add a short bio so other students know who you are.'
-                        : profile.bio,
+                    profile.bio.isEmpty ? 'No bio added yet.' : profile.bio,
                   ),
                 ),
                 _Section(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../auth/data/auth_service.dart';
 import '../../feed/presentation/feed_view.dart';
+import '../../network/presentation/discover_view.dart';
 import '../../profile/presentation/profile_view.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,12 +17,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
-  static const _titles = ['Home', 'Profile'];
+  static const _titles = ['Home', 'Discover', 'Profile'];
 
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
       FeedView(user: widget.user),
+      DiscoverView(user: widget.user),
       ProfileView(user: widget.user),
     ];
 
@@ -45,6 +47,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search),
+            selectedIcon: Icon(Icons.search),
+            label: 'Discover',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),

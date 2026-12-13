@@ -35,6 +35,7 @@ class AuthService {
       await _db.collection('users').doc(user.uid).set({
         'uid': user.uid,
         'name': name.trim(),
+        'nameLower': name.trim().toLowerCase(),
         'email': email.trim(),
         'createdAt': FieldValue.serverTimestamp(),
       });
