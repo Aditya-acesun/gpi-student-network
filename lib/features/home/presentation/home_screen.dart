@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 
 import '../../auth/data/auth_service.dart';
 import '../../feed/presentation/feed_view.dart';
+import '../../network/data/connection.dart';
+import '../../network/data/connection_service.dart';
 import '../../network/presentation/discover_view.dart';
+import '../../network/presentation/network_view.dart';
 import '../../profile/presentation/profile_view.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,13 +20,17 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
-  static const _titles = ['Home', 'Discover', 'Profile'];
+  static const _titles = ['Home', 'Discover', 'Network', 'Profile'];
+
+  late final Stream<List<Connection>> _connections =
+      ConnectionService().watchMine(widget.user.uid);
 
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
       FeedView(user: widget.user),
       DiscoverView(user: widget.user),
+      NetworkView(user: widget.user, connections: _connections),
       ProfileView(user: widget.user),
     ];
 
@@ -39,26 +46,46 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: IndexedStack(index: _index, children: pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.search),
-            selectedIcon: Icon(Icons.search),
-            label: 'Discover',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
+      bottomNavigationBar: StreamBuilder<List<Connection>>(
+        stream: _connections,
+        builder: (context, snapshot) {
+          final pending = (snapshot.data ?? const <Connection>[])
+              .where((c) => !c.isAccepted && c.receiverId == widget.user.uid)
+              .length;
+          return NavigationBar(
+            selectedIndex: _index,
+            onDestinationSelected: (i) => setState(() => _index = i),
+            destinations: [
+              const NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                selectedIcon: Icon(Icons.home),
+                label: 'Home',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.search),
+                label: 'Discover',
+              ),
+              NavigationDestination(
+                icon: Badge(
+                  isLabelVisible: pending > 0,
+                  label: Text('$pending'),
+                  child: const Icon(Icons.people_outline),
+                ),
+                selectedIcon: Badge(
+                  isLabelVisible: pending > 0,
+                  label: Text('$pending'),
+                  child: const Icon(Icons.people),
+                ),
+                label: 'Network',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.person_outline),
+                selectedIcon: Icon(Icons.person),
+                label: 'Profile',
+              ),
+            ],
+          );
+        },
       ),
     );
   }
