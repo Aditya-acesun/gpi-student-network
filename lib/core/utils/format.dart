@@ -22,3 +22,22 @@ String timeAgo(DateTime? time) {
   if (diff.inDays < 7) return '${diff.inDays}d';
   return '${time.day}/${time.month}/${time.year}';
 }
+
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/// 5 Jan 2027
+String formatDate(DateTime date) =>
+    '${date.day} ${_months[date.month - 1]} ${date.year}';

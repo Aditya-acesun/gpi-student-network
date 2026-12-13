@@ -7,6 +7,7 @@ import '../../network/data/connection.dart';
 import '../../network/data/connection_service.dart';
 import '../../network/presentation/discover_view.dart';
 import '../../network/presentation/network_view.dart';
+import '../../opportunities/presentation/opportunities_view.dart';
 import '../../profile/presentation/profile_view.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -20,10 +21,16 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
-  static const _titles = ['Home', 'Discover', 'Network', 'Profile'];
+  static const _titles = [
+    'Home',
+    'Discover',
+    'Network',
+    'Opportunities',
+    'Profile',
+  ];
 
-  late final Stream<List<Connection>> _connections =
-      ConnectionService().watchMine(widget.user.uid);
+  late final Stream<List<Connection>> _connections = ConnectionService()
+      .watchMine(widget.user.uid);
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
       FeedView(user: widget.user),
       DiscoverView(user: widget.user),
       NetworkView(user: widget.user, connections: _connections),
+      OpportunitiesView(user: widget.user),
       ProfileView(user: widget.user),
     ];
 
@@ -77,6 +85,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: const Icon(Icons.people),
                 ),
                 label: 'Network',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.work_outline),
+                selectedIcon: Icon(Icons.work),
+                label: 'Careers',
               ),
               const NavigationDestination(
                 icon: Icon(Icons.person_outline),
